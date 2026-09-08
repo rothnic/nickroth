@@ -1,0 +1,139 @@
+---
+title: "Assura: Making Repository Conventions Executable"
+description: "A work-in-progress case study in product scope, independent evaluation, and honest evidence for an agent-assisted development tool."
+company: "Open Source"
+role: "Creator, Product Manager & Systems Engineer"
+startDate: 2026-03-30
+featured: true
+tags: ["AI Development", "Rust", "Developer Tools", "Open Source"]
+image: "../../assets/images/projects/assura-project.webp"
+category: "AUTOMATION & AI"
+impact: "A NARROW REPOSITORY-POLICY TOOL, WITH INDEPENDENT EVALUATION BEFORE ADOPTION CLAIMS."
+stack: ["RUST", "ASTRO", "CLOUDFLARE", "+3"]
+roleCategory: "PRODUCT & SYSTEMS ENGINEER"
+techBrand: "generic"
+heroFeature: "Local project validation for coding agents"
+author:
+  name: "Nick Roth"
+  url: "https://www.nickroth.com/"
+  sameAs:
+    - "https://github.com/rothnic"
+    - "https://assura.dev/"
+---
+
+**Work in progress - evidence reviewed September 7, 2026.** This is an
+engineering and product-decision case study, not a claim of proven customer
+adoption or productivity gains. The latest published release at this review
+was [v0.3.0](https://github.com/rothnic/assura/releases/tag/v0.3.0); source
+development and release acceptance are separate states.
+
+## My role and the problem
+
+I created [Assura](https://assura.dev/) as its product manager and systems
+engineer. The aim is narrow: make repository conventions executable, with
+precise feedback that coding agents and maintainers can use locally and in CI.
+The implementation is an open-source Rust CLI.
+
+The problem being tested is not whether agents can generate more code. It is
+whether conventions about file placement, naming, documentation and guidance
+remain enforceable as agents change a repository. Those conventions can be
+spread across prose, scripts and review habits. Catching a violation only at
+the end may make repair more disruptive; reducing that cost is a hypothesis to
+test, not a measured result of this project yet.
+
+## The alternatives and the scope choice
+
+An additional tool has to earn its place:
+
+- **Prose guidance** is useful for intent and judgment, but reading it does not
+  prove that a change follows it.
+- **LS-Lint** may be sufficient when filename conventions are the whole need.
+- **Native linters, type checkers and tests** remain responsible for their
+  language-specific checks. Assura does not replace them.
+- **Hook managers and CI** provide execution points. Assura can supply a policy
+  check there; creating a hook file does not prove that it is active.
+
+The product decision is to focus on explicit repository policy: structure,
+naming, local patterns, explainable feedback and safe setup. The
+[scope ledger](https://github.com/rothnic/assura/blob/98bd187abd70005b40fa2df89ea3f45f332e4a04/docs/analysis/assura-scope-decisions.md)
+records the boundary. New semantic-search, hosted-orchestration, marketplace
+and arbitrary auto-repair work is outside this execution plan.
+
+## The experiment: evaluate initialization independently
+
+The setup workflow should let an agent choose reversible structure from
+repository evidence and local conventions. Routine layout and naming choices
+should not require a questionnaire when that evidence is unambiguous.
+Conflicts, destructive changes and required host permissions still need an
+explicit decision. This is an acceptance target, not a claim that unattended
+setup is already proven across every supported host.
+
+The test strategy uses disposable project copies and a separate evaluator.
+Positive examples must pass; intentionally wrong paths or names must fail for
+the intended policy reason. Existing files must survive setup, and running
+setup again must not silently rewrite user-owned work. Native commands must be
+executed in their fixture, not merely listed in a generated plan.
+
+The distinction between the two main surfaces is deliberate: `assura check`
+enforces configured policy; `assura review` is advisory context. Neither a clean
+policy result nor an advisory report alone proves complete initialization.
+
+## An early result that did not hold up
+
+An early evaluator control reported acceptance even though guidance, hooks and
+native-check dimensions had not been established. A narrower policy probe was
+working, but the overall success label was too strong. Independent review also
+found that zero collected tests and the wrong kind of failing command could be
+mistaken for useful proof.
+
+The correction was to strengthen the evaluator, not relax the product target:
+unavailable dimensions remain unavailable, zero tests do not pass, and a
+negative probe must demonstrate the intended rejection. Isolating negative
+mutations also prevents one failed case from contaminating the next. The
+[evaluator evidence](https://github.com/rothnic/assura/blob/98bd187abd70005b40fa2df89ea3f45f332e4a04/.trellis/tasks/09-04-maturity-portfolio-strategy/research/evidence/A01.md)
+preserves the initial results, review findings and corrections.
+
+That changed the standard of proof: generated, configured, executed and
+verified are separate states. A favorable output is evidence only for the
+contract it actually exercised.
+
+## What the evidence supports today
+
+- **A narrower product contract.** The scope ledger separates published
+  behavior from candidate and experimental surfaces.
+- **Reviewable evaluation machinery.** The evaluator has explicit negative
+  controls and preserves limitations. Full blinded initialization acceptance
+  remains a separate milestone.
+- **A reproducible documentation approach.** CLI-generated examples can be
+  checked for drift. Source-built output is not automatically proof that the
+  default public installer supports it.
+- **Performance as an acceptance gate.** Cold CLI and warm-session measurements
+  answer different questions. A historical result cannot clear a newer
+  candidate, and a faster result in one fixture cannot excuse regression in
+  another.
+
+The [July 10 website evidence](https://github.com/rothnic/assura/blob/98bd187abd70005b40fa2df89ea3f45f332e4a04/docs/analysis/2026-07-10-website-p0-evidence.md)
+is historical lab evidence. Its Lighthouse run used a local production-build
+preview, not the deployed public site. It does not establish current website
+performance or customer experience. Current performance acceptance remains
+under review; there is no universal speed or productivity claim here.
+
+## The next decision
+
+Before calling this a mature workflow, the remaining release, hook/runtime,
+performance and independent-setup gates need their own evidence. Then a bounded
+external pilot can test useful catches, false positives, setup interventions,
+latency and whether maintainers keep the tool enabled. No pilot retention,
+time-saving or business-impact result is claimed yet.
+
+The decision after that pilot is go, narrow or stop, not automatically expand.
+For me, the leadership case is setting that decision boundary and remaining
+accountable for the evidence, including results that invalidate a promising
+claim. The proposed benefit of earlier feedback still has to survive that test.
+
+## Explore Assura
+
+- [See a real project review](https://assura.dev/project-review/)
+- [Read the version-aware setup guide](https://assura.dev/guides/agent-ready-onboarding/)
+- [Compare Assura with LS-Lint](https://assura.dev/compare/ls-lint/)
+- [Read the source](https://github.com/rothnic/assura)
